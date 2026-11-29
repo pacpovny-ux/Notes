@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  *{
+    margin: 0;
+    padding: 0;
+    background-color: darkgreen;
+  }
+  .t{
+    font-size: 10mm;
+
+    
+  }
+  .b{
+    font-size: 10mm;
+  }
+  body{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    
+  }
+  
+  
+
+</style>
+<body>
+  <div class = "t">
+  <span class="q" ,>
+    
+  </span>
+  <span class="b w">...</span>
+  </div>
+  <div class = "t">
+  <span class="e">
+    
+  </span>
+  <span class="b r">...</span>
+  </div>
+  <div class = "t">
+  <span class="y">
+    
+  </span>
+  <span class="b u">...</span>
+  </div>
+  <div class = "t">
+  <span class="i">
+    
+  </span>
+  <span class="b o">...</span>
+  </div>
+  <div class = "t">
+  <span class="p">
+    
+  </span>
+  <span class="b a">...</span>
+  </div>
+  
+
+
+ <script>
+
+    let val1 = Math.ceil(1 + Math.random()*6);
+    let val2 = Math.ceil(1 + Math.random()*6);
+    let val3 = Math.ceil(1 + Math.random()*6);
+    let val4 = Math.ceil(1 + Math.random()*6);
+    let val5 = Math.ceil(1 + Math.random()*6);
+    function get1(){
+      return promise = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          document.querySelector(".q").innerHTML = "Initializing Hacking";
+          resolve("success");
+          
+        }, val1*1000)
+
+    
+  });
+
+    }
+    function get2(){
+      return promise = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          document.querySelector(".e").innerHTML = "Reading your Files";
+          resolve("success");
+          
+        }, val2*1000)
+        
+    
+  });
+
+    }
+    function get3(){
+      return promise = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          document.querySelector(".y").innerHTML = "Password files Detected";
+          resolve("success");
+          
+        }, val3*1000)
+        
+    
+  });
+
+    }
+    function get4(){
+      return promise = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          document.querySelector(".i").innerHTML = "Sending all passwords and personal files to server";
+          resolve("success");
+          
+        }, val4*1000)
+        
+    
+  });
+
+    }
+    function get5(){
+      return promise = new Promise((resolve, reject) => {
+        setTimeout(() => {
+          document.querySelector(".p").innerHTML = "Cleaning up";
+          resolve("success");
+          
+        }, val5*1000)
+        
+    
+  });
+
+    }
+  let fn = async() => {
+    await get1()
+    await get2()
+    await get3()
+    await get4()
+    await get5()
+    
+    
+
+  }
+  fn()
+  let a = prompt()
+  let b = prompt()
+  let c = a+b;
+  console.log(
+    c
+  );
+  
+  
+  
+ 
+
+
+
+ </script>
+</body>
+</html>

@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — Professional & Fair Talent Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#152238;
+    --ink-deep:#0E1729;
+    --bg:#FAFAF8;
+    --surface:#FFFFFF;
+    --text:#1C1F26;
+    --text-muted:#5B6270;
+    --text-faint:#8B92A0;
+    --brass:#A9814B;
+    --brass-dark:#8C6A3A;
+    --brass-light:#F1E7D5;
+    --border:#E7E5E0;
+    --success:#3F7A5D;
+    --danger:#B33A3A;
+    --radius-s:4px;
+    --radius-m:8px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{ font-family:'Fraunces', serif; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+  input, textarea, select{ font-family:inherit; }
+  ::selection{ background:var(--brass-light); }
+  img.avatar{ border-radius:50%; object-fit:cover; display:block; }
+
+  .node-motif{ position:absolute; inset:0; opacity:.5; pointer-events:none; }
+
+  /* ================= LOGIN & AUTH ================= */
+  #login-page{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+  }
+  .login-hero{
+    background:linear-gradient(160deg, var(--ink) 0%, var(--ink-deep) 100%);
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:48px 56px;
+  }
+  .login-hero .brand{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    position:relative;
+    z-index:1;
+  }
+  .login-hero .brand .mark{
+    width:30px; height:30px; border-radius:7px;
+    background:var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink-deep); font-weight:700; font-size:15px;
+  }
+  .login-hero .hero-copy{ position:relative; z-index:1; max-width:480px; }
+  .login-hero .hero-copy h1{
+    font-size:42px; font-weight:500; line-height:1.18; letter-spacing:-.01em;
+    margin-bottom:18px;
+  }
+  .login-hero .hero-copy p{ color:#C7CCDA; font-size:15.5px; }
+  .login-hero .hero-foot{
+    position:relative; z-index:1; display:flex; gap:32px; color:#8891A5; font-size:13px;
+  }
+  .login-hero .hero-foot strong{ color:#fff; font-family:'Fraunces', serif; font-size:20px; display:block; font-weight:500;}
+
+  .login-panel{ display:flex; align-items:center; justify-content:center; padding:40px; }
+  .login-form{ width:100%; max-width:390px; }
+  .login-form h2{ font-size:28px; font-weight:500; margin-bottom:8px; }
+  .login-form .sub{ color:var(--text-muted); font-size:14px; margin-bottom:20px; }
+  
+  .role-toggle-group{
+    display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#ECEBE6;
+    padding:4px; border-radius:var(--radius-s); margin-bottom:20px;
+  }
+  .role-toggle-btn{
+    padding:9px; text-align:center; font-size:13px; font-weight:600;
+    border-radius:var(--radius-s); color:var(--text-muted); transition:all .2s;
+  }
+  .role-toggle-btn.active{
+    background:#fff; color:var(--ink); box-shadow:0 2px 4px rgba(0,0,0,0.06);
+  }
+
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:var(--text); }
+  .field input, .field select, .field textarea{
+    width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:var(--radius-s);
+    font-size:13.5px; transition:border-color .15s; background:#fff;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--brass); }
+  .btn-primary{
+    width:100%; padding:12px; background:var(--ink); color:#fff; border-radius:var(--radius-s);
+    font-size:14px; font-weight:600; margin-top:8px; transition:background .15s;
+  }
+  .btn-primary:hover{ background:var(--ink-deep); }
+  .login-divider{ display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--text-faint); font-size:12px; }
+  .login-divider::before, .login-divider::after{ content:''; flex:1; height:1px; background:var(--border); }
+  .btn-secondary{
+    width:100%; padding:12px; border:1.5px solid var(--border); border-radius:var(--radius-s);
+    font-size:14px; font-weight:600; color:var(--text);
+  }
+  .btn-secondary:hover{ border-color:var(--text-faint); }
+  .login-foot{ margin-top:24px; font-size:13px; color:var(--text-muted); text-align:center; }
+  .login-foot a{ color:var(--brass-dark); font-weight:600; cursor:pointer; }
+
+  /* Modals */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(14,23,41,0.7); backdrop-filter:blur(4px);
+    z-index:200; display:flex; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-card{
+    background:#fff; width:100%; max-width:640px; max-height:92vh; overflow-y:auto;
+    border-radius:var(--radius-m); padding:32px; box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  }
+  .modal-card h2{ font-size:24px; margin-bottom:6px; }
+  .modal-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media(max-width:600px){ .modal-grid{ grid-template-columns:1fr; } }
+
+  /* ================= APP INTERFACE ================= */
+  #app{ display:none; min-height:100vh; }
+  .navbar{
+    background:var(--ink); color:#fff; height:58px;
+    display:flex; align-items:center; padding:0 24px; gap:20px;
+    position:sticky; top:0; z-index:50;
+  }
+  .navbar .brand{
+    font-family:'Fraunces', serif; font-size:19px; font-weight:500;
+    display:flex; align-items:center; gap:8px;
+  }
+  .navbar .brand .mark{
+    width:26px; height:26px; border-radius:6px; background:var(--brass);
+    color:var(--ink-deep); display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:13px;
+  }
+  .role-indicator-badge{
+    font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+    padding:3px 8px; border-radius:4px; margin-left:4px;
+  }
+  .role-indicator-badge.employee{ background:#E2F0E7; color:var(--success); }
+  .role-indicator-badge.recruiter{ background:var(--brass-light); color:var(--brass-dark); }
+
+  .navbar .search{
+    background:rgba(255,255,255,.1); border-radius:var(--radius-s);
+    display:flex; align-items:center; padding:0 10px; height:34px; width:220px; gap:8px;
+  }
+  .navbar .search input{ background:none; border:none; color:#fff; font-size:13px; width:100%; }
+  .navbar .search input::placeholder{ color:#9BA2B5; }
+  .navbar .search svg{ flex-shrink:0; opacity:.7; }
+  .nav-tabs{ display:flex; gap:2px; margin-left:auto; }
+  .nav-tab{
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    padding:6px 14px; color:#9BA2B5; font-size:12px; font-weight:500; border-radius:var(--radius-s);
+    position:relative;
+  }
+  .nav-tab:hover{ color:#fff; }
+  .nav-tab.active{ color:#fff; }
+  .nav-tab.active::after{
+    content:''; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+    width:18px; height:2px; background:var(--brass);
+  }
+  .nav-tab .dot{
+    position:absolute; top:4px; right:8px; width:7px; height:7px; border-radius:50%;
+    background:#FF6B6B; border:1px solid var(--ink); display:none;
+  }
+  .navbar .profile-btn{
+    display:flex; align-items:center; gap:6px; padding:4px; border-radius:var(--radius-s);
+  }
+  .navbar .profile-btn img{ width:30px; height:30px; }
+
+  .dropdown{
+    position:absolute; top:52px; right:24px; background:#fff; border-radius:var(--radius-m);
+    box-shadow:0 12px 32px rgba(20,25,40,.18); width:280px; z-index:60; display:none; overflow:hidden;
+    border:1px solid var(--border);
+  }
+  .dropdown.open{ display:block; }
+  .profile-menu-item{ padding:11px 16px; font-size:13.5px; display:block; }
+  .profile-menu-item:hover{ background:var(--bg); }
+
+  .main-wrap{ max-width:1150px; margin:0 auto; padding:24px 20px 60px; }
+  .layout-3col{ display:grid; grid-template-columns:240px 1fr 280px; gap:20px; align-items:start; }
+  @media (max-width:940px){ .layout-3col{ grid-template-columns:1fr; } .col-side{ display:none; } }
+
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); overflow:hidden; }
+  .card + .card{ margin-top:16px; }
+
+  /* Profile summary card */
+  .profile-card .cover{ height:56px; background:linear-gradient(120deg, var(--ink), var(--ink-deep)); }
+  .profile-card .avatar-wrap{ padding:0 16px; margin-top:-28px; }
+  .profile-card img.avatar{ width:56px; height:56px; border:3px solid #fff; }
+  .profile-card .info{ padding:10px 16px 16px; }
+  .profile-card .info h3{ font-size:15px; font-weight:600; }
+  .profile-card .info p{ font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .profile-card .stats{ border-top:1px solid var(--border); padding:10px 16px; font-size:12px; }
+  .profile-card .stats div{ display:flex; justify-content:space-between; padding:2px 0; color:var(--text-muted); }
+  .profile-card .stats span{ color:var(--brass-dark); font-weight:600; }
+
+  /* Feed Items */
+  .composer{ padding:14px 16px; }
+  .composer-top{ display:flex; gap:10px; }
+  .composer-top img{ width:38px; height:38px; }
+  .composer-top textarea{
+    flex:1; border:1.5px solid var(--border); border-radius:20px; padding:10px 16px;
+    font-size:13.5px; resize:none; height:40px;
+  }
+  .composer-top textarea:focus{ outline:none; border-color:var(--brass); }
+  .composer-actions{ display:flex; justify-content:flex-end; margin-top:10px; }
+  .btn-post{
+    background:var(--brass); color:#fff; padding:7px 20px; border-radius:18px; font-size:13px; font-weight:600;
+    opacity:.5; pointer-events:none;
+  }
+  .btn-post.enabled{ opacity:1; pointer-events:auto; }
+
+  .post{ padding:16px; }
+  .post-head{ display:flex; gap:10px; }
+  .post-head img{ width:40px; height:40px; }
+  .post-head .who h4{ font-size:14px; font-weight:600; }
+  .post-head .who p{ font-size:12px; color:var(--text-muted); }
+  .post-body{ font-size:13.5px; margin:12px 0; color:var(--text); white-space:pre-wrap; }
+  .post-actions{ display:flex; border-top:1px solid var(--border); padding-top:8px; }
+  .post-action{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:6px;
+    font-size:12.5px; font-weight:600; color:var(--text-muted);
+  }
+  .post-action.liked{ color:var(--brass-dark); }
+
+  /* Jobs & Network */
+  .job-card{ display:flex; gap:14px; padding:18px 16px; border-bottom:1px solid var(--border); }
+  .job-card:last-child{ border-bottom:none; }
+  .job-card .j-logo{
+    width:46px; height:46px; border-radius:var(--radius-s); background:var(--brass-light);
+    display:flex; align-items:center; justify-content:center; color:var(--brass-dark); font-weight:700;
+  }
+  .job-card .j-body{ flex:1; }
+  .job-card h3{ font-size:15px; font-weight:600; }
+  .job-card .j-meta{ font-size:12.5px; color:var(--text-muted); margin-top:2px; }
+  .btn-apply{ background:var(--ink); color:#fff; padding:8px 16px; border-radius:var(--radius-s); font-size:12.5px; font-weight:600; }
+
+  /* Skills & Gap Analyzer */
+  .calc-container{ padding:24px; }
+  .score-dial{
+    display:flex; align-items:center; gap:20px; padding:18px; background:var(--brass-light);
+    border-radius:var(--radius-m); margin:18px 0;
+  }
+  .score-num{ font-family:'Fraunces', serif; font-size:44px; font-weight:600; color:var(--ink); }
+  .missing-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .missing-card{ border:1px solid var(--border); border-radius:var(--radius-s); padding:12px; background:#fff; }
+  .missing-card h4{ color:var(--danger); font-size:13.5px; margin-bottom:4px; }
+  .pill{ font-size:11.5px; padding:3px 10px; border-radius:12px; display:inline-block; margin:3px 2px; }
+  .pill-matched{ background:#E2F0E7; color:var(--success); font-weight:600; }
+  .pill-missing{ background:#FCEBEB; color:var(--danger); font-weight:600; }
+
+  /* Recruiter Filters & Candidate Table */
+  .filter-bar{ display:flex; gap:12px; flex-wrap:wrap; padding:16px; border-bottom:1px solid var(--border); background:#fff; }
+  .filter-bar input, .filter-bar select{
+    padding:8px 12px; border:1px solid var(--border); border-radius:var(--radius-s); font-size:13px;
+  }
+  .applicant-table{ width:100%; border-collapse:collapse; font-size:13px; }
+  .applicant-table th, .applicant-table td{ padding:12px 16px; text-align:left; border-bottom:1px solid var(--border); }
+  .applicant-table th{ background:var(--bg); font-weight:600; color:var(--text-muted); }
+  .badge{ padding:3px 8px; border-radius:4px; font-size:11px; font-weight:600; }
+  .badge-safe{ background:#E2F0E7; color:var(--success); }
+  .badge-flag{ background:#FCEBEB; color:var(--danger); }
+
+  /* Anti-AI Proctor Sandbox */
+  .proctor-banner{
+    background:#FFF3CD; border:1px solid #FFEBAA; color:#856404; padding:12px 16px;
+    border-radius:var(--radius-s); font-size:12.5px; margin-bottom:18px; display:flex; justify-content:space-between;
+  }
+  .proctor-box{ background:#fff; border:2px dashed var(--border); padding:20px; border-radius:var(--radius-m); }
+  .proctor-textarea{
+    width:100%; height:130px; border:1.5px solid var(--border); border-radius:var(--radius-s);
+    padding:12px; font-size:13.5px; margin-top:10px; resize:vertical;
+  }
+  .proctor-log{
+    max-height:130px; overflow-y:auto; background:#1C1F26; color:#00FF66; font-family:monospace;
+    font-size:11.5px; padding:10px; border-radius:var(--radius-s); margin-top:12px;
+  }
+
+  /* Interview Invitations Box on Profile */
+  .invite-card{
+    background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius-s);
+    padding:16px; margin-top:10px; position:relative;
+  }
+  .invite-card.new{
+    border-color:var(--brass);
+    background:#FFFDF8;
+  }
+  .invite-card-header{
+    display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;
+  }
+  .invite-company{ font-size:14px; font-weight:600; color:var(--ink); }
+  .invite-meta{ font-size:11.5px; color:var(--text-faint); }
+  .invite-body{ font-size:13px; color:var(--text); line-height:1.45; }
+  .invite-actions{ display:flex; gap:8px; margin-top:12px; }
+  .btn-accept{ background:var(--success); color:#fff; padding:6px 14px; border-radius:var(--radius-s); font-size:12px; font-weight:600; }
+  .btn-decline{ border:1px solid var(--border); background:#fff; padding:6px 14px; border-radius:var(--radius-s); font-size:12px; font-weight:600; color:var(--text-muted); }
+
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+
+<!-- ========================= RECRUITER SEND MESSAGE MODAL ========================= -->
+<div id="interview-modal" class="modal-overlay hidden">
+  <div class="modal-card" style="max-width:520px;">
+    <h2 class="serif">Send Interview Invitation</h2>
+    <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">
+      This message will be delivered directly into <strong id="modal-candidate-name"></strong>'s candidate profile.
+    </p>
+    <form id="send-interview-form">
+      <div class="field">
+        <label>Company / Team</label>
+        <input type="text" id="int-company" required>
+      </div>
+      <div class="modal-grid">
+        <div class="field">
+          <label>Proposed Date & Time</label>
+          <input type="text" id="int-date" required placeholder="e.g. Thursday, 3:30 PM IST">
+        </div>
+        <div class="field">
+          <label>Interview Mode</label>
+          <select id="int-mode">
+            <option value="Google Meet / Video">Google Meet / Video</option>
+            <option value="On-Site Assessment">On-Site Office</option>
+            <option value="Live Code Sandbox">Live Code Sandbox</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Message / Challenge Details</label>
+        <textarea id="int-msg" rows="4" required placeholder="We reviewed your verified skills and would love to schedule a technical round..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button type="button" class="btn-secondary" style="width:auto; padding:8px 18px;" onclick="closeInterviewModal()">Cancel</button>
+        <button type="submit" class="btn-primary" style="width:auto; padding:8px 24px; margin-top:0;">Send to Candidate Profile</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ========================= ROLE REGISTRATION MODAL ========================= -->
+<div id="signup-modal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <h2 class="serif">Create Account</h2>
+    <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:20px;">
+      Choose whether you are registering as a student/employee candidate or a verified recruiter.
+    </p>
+
+    <div class="role-toggle-group">
+      <div class="role-toggle-btn active" id="modal-role-emp-btn">Student / Employee</div>
+      <div class="role-toggle-btn" id="modal-role-rec-btn">Recruiter / Employer</div>
+    </div>
+    
+    <!-- Employee Register Form -->
+    <form id="onboard-employee-form">
+      <div class="modal-grid">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" required placeholder="e.g. Raunak Singh">
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" required placeholder="student@university.edu">
+        </div>
+      </div>
+
+      <div class="modal-grid">
+        <div class="field">
+          <label>College / University</label>
+          <input type="text" id="reg-college" required placeholder="e.g. SLIET / Punjab Eng. College">
+        </div>
+        <div class="field">
+          <label>Degree & Major</label>
+          <input type="text" id="reg-degree" required placeholder="B.Tech Computer Science (2026)">
+        </div>
+      </div>
+
+      <div class="modal-grid">
+        <div class="field">
+          <label>Target Career Role</label>
+          <select id="reg-target" required>
+            <option value="Backend Engineer">Backend Engineer</option>
+            <option value="Frontend Engineer">Frontend Engineer</option>
+            <option value="Full Stack Developer">Full Stack Developer</option>
+            <option value="DevOps / Cloud Specialist">DevOps / Cloud Specialist</option>
+            <option value="AI / ML Engineer">AI / ML Engineer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Experience / Practical Projects</label>
+          <select id="reg-exp">
+            <option value="0">0 Years (Fresh Graduate / Student)</option>
+            <option value="1">1 Year (Projects & Internships)</option>
+            <option value="2">2+ Years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Your Current Skills (comma separated)</label>
+        <input type="text" id="reg-skills" required placeholder="C++, JavaScript, Git, Data Structures, HTML, CSS">
+      </div>
+
+      <div class="field">
+        <label>Upload Verified Resume (.PDF / .DOCX)</label>
+        <input type="file" id="reg-resume-file" accept=".pdf,.doc,.docx,.txt" required>
+        <span id="file-name-label" style="font-size:11.5px; color:var(--brass-dark); margin-top:4px; display:block;"></span>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button type="button" class="btn-secondary" style="width:auto; padding:8px 18px;" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn-primary" style="width:auto; padding:8px 24px; margin-top:0;">Register Employee</button>
+      </div>
+    </form>
+
+    <!-- Recruiter Register Form -->
+    <form id="onboard-recruiter-form" class="hidden">
+      <div class="modal-grid">
+        <div class="field">
+          <label>Recruiter Full Name</label>
+          <input type="text" id="rec-reg-name" required placeholder="e.g. Vikram Batra">
+        </div>
+        <div class="field">
+          <label>Work Email</label>
+          <input type="email" id="rec-reg-email" required placeholder="recruiter@company.com">
+        </div>
+      </div>
+
+      <div class="modal-grid">
+        <div class="field">
+          <label>Company / Organization</label>
+          <input type="text" id="rec-reg-company" required placeholder="e.g. Verta Systems">
+        </div>
+        <div class="field">
+          <label>Hiring Domain</label>
+          <input type="text" id="rec-reg-domain" required placeholder="Software & Platform Engineering">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Company Website / Portal</label>
+        <input type="text" id="rec-reg-site" required placeholder="https://vertasystems.io">
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button type="button" class="btn-secondary" style="width:auto; padding:8px 18px;" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn-primary" style="width:auto; padding:8px 24px; margin-top:0;">Register Recruiter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ========================= LOGIN PAGE ========================= -->
+<div id="login-page">
+  <div class="login-hero">
+    <svg class="node-motif" viewBox="0 0 500 700" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#A9814B" stroke-width="1" opacity="0.35">
+        <line x1="60" y1="120" x2="220" y2="60"/><line x1="220" y1="60" x2="380" y2="150"/>
+        <line x1="60" y1="120" x2="140" y2="280"/><line x1="220" y1="60" x2="140" y2="280"/>
+        <line x1="140" y1="280" x2="330" y2="330"/><line x1="380" y1="150" x2="330" y2="330"/>
+        <line x1="330" y1="330" x2="230" y2="480"/><line x1="230" y1="480" x2="360" y2="580"/>
+      </g>
+      <g fill="#A9814B">
+        <circle cx="60" cy="120" r="4"/><circle cx="220" cy="60" r="5"/><circle cx="380" cy="150" r="4"/>
+        <circle cx="140" cy="280" r="6"/><circle cx="330" cy="330" r="4"/><circle cx="230" cy="480" r="5"/>
+      </g>
+    </svg>
+    <div class="brand"><span class="mark">TZ</span>THE TECHERZ</div>
+    <div class="hero-copy">
+      <h1>Transparent careers. Dedicated portals. Verified skills.</h1>
+      <p>Candidates diagnose skill gaps and build honest track records. Recruiters search filtered talent through tamper-proof, anti-AI testing environments.</p>
+    </div>
+    <div class="hero-foot">
+      <div><strong>Separated</strong>Candidate & Recruiter views</div>
+      <div><strong>Direct</strong>Interview invitations in profile</div>
+      <div><strong>Anti-AI</strong>Proctored testing</div>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <div class="login-form">
+      <h2>THE TECHERZ</h2>
+      <p class="sub">Select your account role to log in to your dedicated space.</p>
+
+      <div class="role-toggle-group">
+        <button class="role-toggle-btn active" id="login-role-emp-btn">Candidate / Student</button>
+        <button class="role-toggle-btn" id="login-role-rec-btn">Recruiter Portal</button>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="text" id="email" value="rohan.malhotra@meridianmail.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" value="••••••••">
+        </div>
+        <button type="submit" class="btn-primary" id="signin-btn">Enter as Candidate</button>
+        <div class="login-divider">or</div>
+        <button type="button" class="btn-secondary" id="guest-btn">Guest Preview</button>
+        <p class="login-foot">New to THE TECHERZ? <a id="open-signup-link">Create an account</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= APP INTERFACE ========================= -->
+<div id="app">
+  <div class="navbar">
+    <div class="brand">
+      <span class="mark">M</span>THE TECHERZ
+      <span id="nav-role-badge" class="role-indicator-badge employee">Candidate View</span>
+    </div>
+    
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search...">
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs" id="role-nav-tabs"></div>
+
+    <button class="profile-btn" id="profile-btn">
+      <img class="avatar" id="nav-avatar" src="https://i.pravatar.cc/64?img=13" alt="">
+    </button>
+  </div>
+
+  <div class="dropdown" id="profile-dropdown">
+    <a class="profile-menu-item" id="menu-view-profile" href="#">View Profile</a>
+    <a class="profile-menu-item" id="menu-switch-role" href="#">Switch Portal Role</a>
+    <a class="profile-menu-item" id="logout-btn" href="#">Sign out</a>
+  </div>
+
+  <div class="main-wrap">
+
+    <!-- ================= EMPLOYEE / CANDIDATE SECTIONS ================= -->
+    
+    <!-- EMP TAB 1: FEED -->
+    <div class="tab-view hidden" id="view-feed">
+      <div class="layout-3col">
+        <div class="col-side">
+          <div class="card profile-card">
+            <div class="cover"></div>
+            <div class="avatar-wrap"><img class="avatar user-avatar" src="https://i.pravatar.cc/100?img=13"></div>
+            <div class="info">
+              <h3 id="feed-name">Rohan Malhotra</h3>
+              <p id="feed-headline">Software Engineer · Building at Verta Systems</p>
+            </div>
+            <div class="stats">
+              <div>Skill Completeness <span id="feed-score">75%</span></div>
+              <div>Interview Invitations <span id="feed-invite-count" style="color:var(--brass-dark); font-weight:700;">1 Active</span></div>
+            </div>
+          </div>
+          <div class="card" style="padding:14px; font-size:12.5px;">
+            <strong>Target Role Focus:</strong>
+            <p id="sidebar-target" style="color:var(--text-muted); margin-top:4px;">Backend Engineer</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="composer">
+              <div class="composer-top">
+                <img class="avatar user-avatar" src="https://i.pravatar.cc/80?img=13">
+                <textarea id="post-input" placeholder="Share your latest project, insights, or coding challenge..."></textarea>
+              </div>
+              <div class="composer-actions"><button class="btn-post" id="post-btn">Post</button></div>
+            </div>
+          </div>
+          <div id="posts-list"></div>
+        </div>
+
+        <div class="col-side">
+          <div class="card">
+            <div style="padding:12px 16px; font-weight:600; font-size:13px; border-bottom:1px solid var(--border);">Your Candidate Hub</div>
+            <div style="padding:14px; font-size:12.5px; display:flex; flex-direction:column; gap:10px;">
+              <button style="text-align:left; color:var(--brass-dark); font-weight:600;" onclick="showTab('profile')">→ Check Recruiter Interview Invites (<span id="quick-invite-num">1</span>)</button>
+              <button style="text-align:left; color:var(--brass-dark); font-weight:600;" onclick="showTab('skillcalc')">→ Calculate Skill Match & Roadmap</button>
+              <button style="text-align:left; color:var(--brass-dark); font-weight:600;" onclick="showTab('proctor')">→ Anti-AI Verified Assessment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMP TAB 2: JOBS -->
+    <div class="tab-view hidden" id="view-jobs">
+      <div style="margin-bottom:16px;">
+        <h2 class="serif" style="font-size:24px;">Jobs Matching Your Verified Stack</h2>
+        <p style="color:var(--text-muted); font-size:13px;">Positions posted by verified recruiters matching your validated skills.</p>
+      </div>
+      <div class="card" id="jobs-list"></div>
+    </div>
+
+    <!-- EMP TAB 3: SKILL CALCULATOR & GAP GUIDE -->
+    <div class="tab-view hidden" id="view-skillcalc">
+      <div class="card calc-container">
+        <h2 class="serif" style="font-size:24px;">Skill Readiness & Missing Skills Guide</h2>
+        <p style="color:var(--text-muted); font-size:13px;">Benchmark your verified competencies against industry recruiter specifications.</p>
+
+        <div style="display:flex; gap:12px; margin-top:16px; align-items:flex-end;">
+          <div style="flex:1;">
+            <label style="font-size:12.5px; font-weight:600; display:block; margin-bottom:4px;">Compare against target role requirements:</label>
+            <select id="calc-role-select" style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:4px; font-size:13px;">
+              <option value="Backend Engineer">Backend Engineer</option>
+              <option value="Frontend Engineer">Frontend Engineer</option>
+              <option value="Full Stack Developer">Full Stack Developer</option>
+              <option value="DevOps / Cloud Specialist">DevOps / Cloud Specialist</option>
+              <option value="AI / ML Engineer">AI / ML Engineer</option>
+            </select>
+          </div>
+          <button class="btn-primary" style="width:auto; padding:9px 20px; margin-top:0;" id="run-calculator-btn">Calculate Score</button>
+        </div>
+
+        <div class="score-dial">
+          <div>
+            <div class="score-num" id="calc-score-display">75%</div>
+            <div style="font-size:12px; color:var(--text-muted);">Skill Alignment Score</div>
+          </div>
+          <div style="border-left:1px solid rgba(0,0,0,0.1); padding-left:20px;">
+            <h3 style="font-size:15px; margin-bottom:4px;">Diagnostic Feedback</h3>
+            <p style="font-size:12.5px; color:var(--text-muted);" id="calc-status-desc">Complete the missing skills to get prioritized on the Recruiter Search table.</p>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div>
+            <h4 style="font-size:14px; margin-bottom:8px;">Matched Skills</h4>
+            <div id="matched-skills-box"></div>
+          </div>
+          <div>
+            <h4 style="font-size:14px; margin-bottom:8px;">Missing Required Skills</h4>
+            <div id="missing-skills-box"></div>
+          </div>
+        </div>
+
+        <h3 class="serif" style="margin-top:28px; font-size:18px;">Curated Learning Roadmap for Missing Skills</h3>
+        <div class="missing-grid" id="roadmap-box"></div>
+      </div>
+    </div>
+
+    <!-- EMP TAB 4: ANTI-AI ASSESSMENT SANDBOX -->
+    <div class="tab-view hidden" id="view-proctor">
+      <div class="card" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div>
+            <h2 class="serif" style="font-size:22px;">Anti-AI Assessment Sandbox</h2>
+            <p style="font-size:12.5px; color:var(--text-muted);">Earn a "Verified Honest" badge for recruiters by solving tasks in an environment where AI assistant interception is strictly enforced.</p>
+          </div>
+          <span id="shield-status" class="badge badge-safe">Shield: Proctored</span>
+        </div>
+
+        <div class="proctor-banner">
+          <div>
+            <strong>Active Honest Guard:</strong> Pasting from clipboard, copying test prompts, devtool shortcut triggers, and window switching are automatically logged to recruiters.
+          </div>
+          <button id="reset-proctor-btn" style="color:var(--danger); font-weight:600; text-decoration:underline;">Reset Logs</button>
+        </div>
+
+        <div class="proctor-box">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600;">
+            <span>Question: Asynchronous Execution Priority</span>
+            <span style="color:var(--text-muted);">Time remaining: 25:00</span>
+          </div>
+          <p style="font-size:13px; margin:8px 0; color:var(--text);">
+            "In Node.js / JavaScript runtimes, how does the microtask queue differ from the macrotask queue when handling `process.nextTick`, `Promise.then`, and `setTimeout`?"
+          </p>
+
+          <textarea id="proctor-editor" class="proctor-textarea" placeholder="Type your response directly using your own original reasoning. Pasting external text will trigger an immediate infraction flag."></textarea>
+          
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+            <span style="font-size:12px; color:var(--text-faint);">Honest submissions clear the candidate's profile for verified recruiter contact.</span>
+            <button class="btn-primary" style="width:auto; padding:8px 20px; margin-top:0;" onclick="submitAssessment()">Submit Assessment</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <span style="font-size:11.5px; font-weight:600; color:var(--text-muted);">Audit Trail:</span>
+            <div class="proctor-log" id="proctor-log-terminal">
+              [SYSTEM] Secure sandbox initialized.<br>
+              [SYSTEM] Clipboard write/read intercept active.<br>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMP TAB 5: PROFILE VIEW (WITH INTERVIEW INVITATIONS BOX) -->
+    <div class="tab-view hidden" id="view-profile">
+      <div class="card profile-page">
+        <div class="cover" style="height:130px; background:linear-gradient(120deg, var(--ink), var(--ink-deep));"></div>
+        <div style="padding:0 24px 20px;">
+          <img class="avatar user-avatar" src="https://i.pravatar.cc/160?img=13" style="width:96px; height:96px; border:4px solid #fff; margin-top:-48px;">
+          <h2 id="prof-name" style="font-size:24px; margin-top:10px;">Rohan Malhotra</h2>
+          <p id="prof-headline" style="color:var(--text-muted); font-size:14px;">Software Engineer · Candidate</p>
+          <p id="prof-sub" style="font-size:12.5px; color:var(--text-faint); margin-top:4px;">Punjab, India · Academic Verification Passed</p>
+        </div>
+
+        <!-- NEW: Recruiter Direct Interview Messages & Invitations -->
+        <div style="padding:16px 24px; border-top:1.5px solid var(--brass-light); background:#FFFDF8;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 class="serif" style="font-size:18px; color:var(--ink-deep); display:flex; align-items:center; gap:8px;">
+              Recruiter Interview Invitations & Direct Messages
+              <span id="interview-count-badge" class="badge badge-safe">1 Invitation</span>
+            </h3>
+            <span style="font-size:11.5px; color:var(--text-muted);">Directly sent by verified corporate recruiters</span>
+          </div>
+
+          <div id="profile-interview-list">
+            <!-- Dynamically populated interview cards -->
+          </div>
+        </div>
+
+        <div style="padding:14px 24px; border-top:1px solid var(--border);">
+          <h3 style="font-size:15px; margin-bottom:6px;">Target Career Focus</h3>
+          <p id="prof-target" style="font-size:13.5px; color:var(--text);">Backend Engineer</p>
+        </div>
+
+        <div style="padding:14px 24px; border-top:1px solid var(--border);">
+          <h3 style="font-size:15px; margin-bottom:6px;">Verified Skills</h3>
+          <div id="prof-skills-container" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+        <div style="padding:14px 24px; border-top:1px solid var(--border);">
+          <h3 style="font-size:15px; margin-bottom:6px;">Attached Resume</h3>
+          <p id="prof-resume-status" style="font-size:13px; color:var(--success);">✓ Rohan_Malhotra_Resume.pdf</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= RECRUITER SECTIONS ================= -->
+
+    <!-- REC TAB 1: RESUME & CANDIDATE FILTER -->
+    <div class="tab-view hidden" id="view-rec-candidates">
+      <div class="card">
+        <div style="padding:18px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h2 class="serif" style="font-size:22px;">Candidate Resume Filtering & Sourcing</h2>
+            <p style="font-size:12.5px; color:var(--text-muted);">Inspect candidates with verified authentic assessments and filtered skill requirements.</p>
+          </div>
+          <span class="badge badge-safe">Verified Recruiter Access</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="rec-filter-keyword" placeholder="Filter by candidate, college...">
+          <select id="rec-filter-role">
+            <option value="">All Roles</option>
+            <option value="Backend Engineer">Backend Engineer</option>
+            <option value="Frontend Engineer">Frontend Engineer</option>
+            <option value="Full Stack Developer">Full Stack Developer</option>
+            <option value="DevOps / Cloud Specialist">DevOps / Cloud Specialist</option>
+          </select>
+          <select id="rec-filter-skill">
+            <option value="">Filter by Skill</option>
+            <option value="C++">C++</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Docker">Docker</option>
+            <option value="Python">Python</option>
+            <option value="React">React</option>
+          </select>
+          <select id="rec-filter-integrity">
+            <option value="">All Integrity Statuses</option>
+            <option value="Clean / Verified">Clean / No AI Flags</option>
+            <option value="Flagged">Flagged (Anti-AI Violation)</option>
+          </select>
+        </div>
+
+        <table class="applicant-table">
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>College & Degree</th>
+              <th>Target Role</th>
+              <th>Skills</th>
+              <th>Anti-AI Status</th>
+              <th>Resume</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rec-candidate-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REC TAB 2: POST JOB -->
+    <div class="tab-view hidden" id="view-rec-postjob">
+      <div class="card" style="padding:28px; max-width:700px; margin:0 auto;">
+        <h2 class="serif" style="font-size:22px; margin-bottom:6px;">Post a New Verified Role</h2>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">Open positions are immediately mapped to candidate skill calculators across the network.</p>
+
+        <form id="rec-post-job-form">
+          <div class="field">
+            <label>Job Title</label>
+            <input type="text" id="job-post-title" required placeholder="e.g. Backend Platform Engineer">
+          </div>
+          <div class="modal-grid">
+            <div class="field">
+              <label>Location / Mode</label>
+              <input type="text" id="job-post-meta" required placeholder="Remote · India / On-site">
+            </div>
+            <div class="field">
+              <label>Required Skill Tags (comma separated)</label>
+              <input type="text" id="job-post-tags" required placeholder="C++, Docker, SQL">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:auto; padding:10px 24px;">Publish Opening</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- REC TAB 3: INTEGRITY AUDIT MONITOR -->
+    <div class="tab-view hidden" id="view-rec-audit">
+      <div class="card" style="padding:24px;">
+        <h2 class="serif" style="font-size:22px; margin-bottom:6px;">Assessment Anti-AI Audit Monitor</h2>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">Real-time overview of flagged evaluation attempts where external AI tools or clipboard injection were intercepted.</p>
+
+        <div style="display:flex; flex-direction:column; gap:12px;" id="audit-feed-list">
+          <div style="padding:14px; border:1px solid var(--border); border-radius:6px; background:#FAFAF8; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>Aman Gill</strong> — Attempted paste buffer injection during test.
+              <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Target: DevOps / Cloud Specialist · Timestamp: 14:02:11</p>
+            </div>
+            <span class="badge badge-flag">Flagged & Blocked</span>
+          </div>
+          <div style="padding:14px; border:1px solid var(--border); border-radius:6px; background:#FAFAF8; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>Rohan Malhotra</strong> — Assessment completed without focus loss or copy/paste events.
+              <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Target: Backend Engineer · Clean Submission</p>
+            </div>
+            <span class="badge badge-safe">Verified Honest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let currentRole = 'employee';
+
+  const roleBenchmarks = {
+    "Backend Engineer": {
+      core: ["C++", "JavaScript", "REST APIs", "Data Structures", "System Design", "Docker", "SQL", "Git"],
+      guides: {
+        "Docker": { title: "Containerization Fundamentals", rec: "Build containerized microservices and Dockerfiles for isolated deployment." },
+        "SQL": { title: "Relational Indexing & Joins", rec: "Master indexing strategies, execution plans, and normalization." },
+        "System Design": { title: "High-Availability Architectures", rec: "Study horizontal scaling, load balancers, caches (Redis), and message queues." },
+        "Data Structures": { title: "Algorithms & Complexity", rec: "Practice tree traversals, graphs, dynamic programming, and amortized runtimes." }
+      }
+    },
+    "Frontend Engineer": {
+      core: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "State Management", "Tailwind CSS", "Git"],
+      guides: {
+        "TypeScript": { title: "Type-Safe Application Design", rec: "Adopt TS generics, interfaces, and strict compiler configs." },
+        "React": { title: "Component Lifecycles & Hooks", rec: "Implement custom hooks, memoization, and server-side component streaming." },
+        "Tailwind CSS": { title: "Modern Responsive Systems", rec: "Master utility-first token layouts and mobile-first layouts." }
+      }
+    },
+    "Full Stack Developer": {
+      core: ["JavaScript", "HTML", "CSS", "Node.js", "REST APIs", "SQL", "Git", "React"],
+      guides: {
+        "Node.js": { title: "Asynchronous I/O Mastery", rec: "Study cluster workers, streams, buffers, and event loop latency." },
+        "SQL": { title: "Database Schema Design", rec: "Write migrations, foreign key constraints, and connection pool managers." }
+      }
+    },
+    "DevOps / Cloud Specialist": {
+      core: ["Linux", "Docker", "Kubernetes", "CI/CD", "Git", "AWS", "Terraform", "Monitoring"],
+      guides: {
+        "Kubernetes": { title: "Orchestration & Deployments", rec: "Learn Pod life cycles, Services, Ingress, and ConfigMaps." },
+        "Terraform": { title: "Infrastructure as Code", rec: "Write declarative multi-environment modules." }
+      }
+    },
+    "AI / ML Engineer": {
+      core: ["Python", "Linear Algebra", "Data Structures", "PyTorch", "NumPy", "Git", "Model Evaluation"],
+      guides: {
+        "PyTorch": { title: "Neural Network Workflows", rec: "Train loss functions, backprop, autograd, and GPU tensor accelerators." },
+        "Linear Algebra": { title: "Vector Spaces & Matrices", rec: "Eigenvalues, dot products, matrix decompositions, and gradient descent." }
+      }
+    }
+  };
+
+  // Active Employee User with Interview Invocations Array
+  let employeeUser = {
+    name: "Rohan Malhotra",
+    email: "rohan.malhotra@meridianmail.com",
+    college: "Punjab Technical University",
+    degree: "B.Tech Computer Science (2026)",
+    target: "Backend Engineer",
+    experience: "1",
+    skills: ["JavaScript", "C++", "Data Structures", "Git", "HTML", "CSS"],
+    resumeFile: "Rohan_Malhotra_Resume.pdf",
+    integrityStatus: "Clean / Verified",
+    interviews: [
+      {
+        id: 1,
+        company: "Verta Systems",
+        sender: "Vikram Batra",
+        date: "Thursday, 4:00 PM IST",
+        mode: "Live Code Sandbox & Meet",
+        message: "Hello Rohan, our engineering team evaluated your verified C++ and Data Structures score on Meridian. We would like to invite you for a 45-minute technical system deep dive.",
+        status: "Pending Response",
+        timestamp: "Today at 11:20 AM"
+      }
+    ]
+  };
+
+  let recruiterUser = {
+    name: "Vikram Batra",
+    email: "v.batra@vertasystems.io",
+    company: "Verta Systems",
+    domain: "Platform Engineering",
+    site: "https://vertasystems.io"
+  };
+
+  let candidates = [
+    { name: "Rohan Malhotra", college: "Punjab Tech", degree: "B.Tech CSE (2026)", target: "Backend Engineer", skills: ["JavaScript", "C++", "Data Structures", "Git"], exp: 1, integrity: "Clean / Verified", resume: "Rohan_Resume.pdf" },
+    { name: "Priya Nair", college: "IIT Delhi", degree: "B.Tech CS", target: "Frontend Engineer", skills: ["React", "JavaScript", "HTML", "CSS", "TypeScript"], exp: 2, integrity: "Clean / Verified", resume: "Priya_Nair_CV.pdf" },
+    { name: "Kavya Sharma", college: "SLIET", degree: "B.Tech CSE", target: "Backend Engineer", skills: ["C++", "Python", "SQL", "Docker"], exp: 1, integrity: "Clean / Verified", resume: "Kavya_Sharma.pdf" },
+    { name: "Aman Gill", college: "Thapar University", degree: "B.Tech ECE", target: "DevOps / Cloud Specialist", skills: ["Linux", "Docker", "Git", "AWS"], exp: 2, integrity: "Flagged", resume: "Aman_Gill.pdf" }
+  ];
+
+  let jobs = [
+    { co:"VS", title:"Backend Platform Engineer", company:"Verta Systems", meta:"Punjab / Remote · Verified Assessment Req.", tags:["Full-time","C++ / JS"] },
+    { co:"NX", title:"Systems Associate", company:"Nexbridge Labs", meta:"Remote · India", tags:["Internship","Linux"] },
+    { co:"FW", title:"Junior Frontend Developer", company:"Fluxwave", meta:"Chandigarh · Hybrid", tags:["0-1 yrs","React"] }
+  ];
+
+  const posts = [
+    { name:"Priya Nair", headline:"Product Designer at Loomstack", time:"3h", avatar:34, text:"Completed our student internship pipeline with verified skills testing. The difference in candidate clarity is massive.", likes:128, liked:false },
+    { name:"Arjun Verma", headline:"Engineering Manager at Northlane", time:"7h", avatar:51, text:"Hiring developers who own real fundamentals. If your code is genuinely your own and you can talk system architecture, our inbox is open.", likes:64, liked:false }
+  ];
+
+  // Navigation Setup
+  const employeeNavTabs = [
+    { id: 'feed', label: 'Home Feed' },
+    { id: 'jobs', label: 'Job Matches' },
+    { id: 'skillcalc', label: 'Skill Gap Analyzer' },
+    { id: 'proctor', label: 'Anti-AI Assessment' },
+    { id: 'profile', label: 'Profile' }
+  ];
+
+  const recruiterNavTabs = [
+    { id: 'rec-candidates', label: 'Candidate & Resume Sourcing' },
+    { id: 'rec-postjob', label: 'Post Opening' },
+    { id: 'rec-audit', label: 'Integrity Audit Monitor' }
+  ];
+
+  function renderNavbarTabs(){
+    const container = document.getElementById('role-nav-tabs');
+    const tabs = (currentRole === 'employee') ? employeeNavTabs : recruiterNavTabs;
+    
+    container.innerHTML = tabs.map((tab, idx) => `
+      <button class="nav-tab ${idx === 0 ? 'active' : ''}" data-tab="${tab.id}">
+        ${tab.label}
+        ${tab.id === 'profile' ? '<span class="dot" id="nav-profile-dot"></span>' : ''}
+      </button>
+    `).join('');
+
+    container.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => showTab(btn.dataset.tab));
+    });
+
+    const badge = document.getElementById('nav-role-badge');
+    badge.className = `role-indicator-badge ${currentRole}`;
+    badge.textContent = currentRole === 'employee' ? 'Candidate View' : 'Recruiter View';
+    updateProfileInterviewBadge();
+  }
+
+  function showTab(tabId){
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+    const target = document.getElementById('view-' + tabId);
+    if(target) target.classList.remove('hidden');
+
+    document.querySelectorAll('.nav-tab').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tabId);
+    });
+
+    if(tabId === 'skillcalc') updateSkillCalculator();
+    if(tabId === 'rec-candidates') renderRecruiterTable();
+    if(tabId === 'profile') renderProfileInterviews();
+  }
+
+  // Role Switching on Login Screen
+  const loginRoleEmpBtn = document.getElementById('login-role-emp-btn');
+  const loginRoleRecBtn = document.getElementById('login-role-rec-btn');
+  const signinBtn = document.getElementById('signin-btn');
+  const emailInput = document.getElementById('email');
+
+  loginRoleEmpBtn.addEventListener('click', () => {
+    loginRoleEmpBtn.classList.add('active');
+    loginRoleRecBtn.classList.remove('active');
+    currentRole = 'employee';
+    signinBtn.textContent = 'Enter as Candidate';
+    emailInput.value = 'rohan.malhotra@meridianmail.com';
+  });
+
+  loginRoleRecBtn.addEventListener('click', () => {
+    loginRoleRecBtn.classList.add('active');
+    loginRoleEmpBtn.classList.remove('active');
+    currentRole = 'recruiter';
+    signinBtn.textContent = 'Enter Recruiter Portal';
+    emailInput.value = 'v.batra@vertasystems.io';
+  });
+
+  // Login & Launch
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    launchApp();
+  });
+
+  document.getElementById('guest-btn').addEventListener('click', () => {
+    launchApp();
+  });
+
+  function launchApp(){
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    renderNavbarTabs();
+    if(currentRole === 'employee'){
+      syncEmployeeUI();
+      showTab('feed');
+    } else {
+      showTab('rec-candidates');
+    }
+  }
+
+  document.getElementById('logout-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('login-page').style.display = 'grid';
+    document.getElementById('profile-dropdown').classList.remove('open');
+  });
+
+  document.getElementById('menu-switch-role').addEventListener('click', (e) => {
+    e.preventDefault();
+    currentRole = currentRole === 'employee' ? 'recruiter' : 'employee';
+    document.getElementById('profile-dropdown').classList.remove('open');
+    renderNavbarTabs();
+    if(currentRole === 'employee'){
+      syncEmployeeUI();
+      showTab('feed');
+    } else {
+      showTab('rec-candidates');
+    }
+  });
+
+  document.getElementById('menu-view-profile').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('profile-dropdown').classList.remove('open');
+    if(currentRole === 'employee') showTab('profile');
+    else showTab('rec-candidates');
+  });
+
+  // Registration Modal Logic
+  const signupModal = document.getElementById('signup-modal');
+  const modalRoleEmpBtn = document.getElementById('modal-role-emp-btn');
+  const modalRoleRecBtn = document.getElementById('modal-role-rec-btn');
+  const onboardEmpForm = document.getElementById('onboard-employee-form');
+  const onboardRecForm = document.getElementById('onboard-recruiter-form');
+
+  document.getElementById('open-signup-link').addEventListener('click', () => {
+    signupModal.classList.remove('hidden');
+  });
+
+  function closeModal(){
+    signupModal.classList.add('hidden');
+  }
+
+  modalRoleEmpBtn.addEventListener('click', () => {
+    modalRoleEmpBtn.classList.add('active');
+    modalRoleRecBtn.classList.remove('active');
+    onboardEmpForm.classList.remove('hidden');
+    onboardRecForm.classList.add('hidden');
+  });
+
+  modalRoleRecBtn.addEventListener('click', () => {
+    modalRoleRecBtn.classList.add('active');
+    modalRoleEmpBtn.classList.remove('active');
+    onboardRecForm.classList.remove('hidden');
+    onboardEmpForm.classList.add('hidden');
+  });
+
+  document.getElementById('reg-resume-file').addEventListener('change', (e) => {
+    if(e.target.files.length > 0){
+      document.getElementById('file-name-label').textContent = `Selected: ${e.target.files[0].name}`;
+    }
+  });
+
+  onboardEmpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const skills = document.getElementById('reg-skills').value.split(',').map(s => s.trim()).filter(Boolean);
+    const resume = document.getElementById('reg-resume-file').files[0]?.name || "Student_Resume.pdf";
+
+    employeeUser = {
+      name: document.getElementById('reg-name').value.trim(),
+      email: document.getElementById('reg-email').value.trim(),
+      college: document.getElementById('reg-college').value.trim(),
+      degree: document.getElementById('reg-degree').value.trim(),
+      target: document.getElementById('reg-target').value,
+      experience: document.getElementById('reg-exp').value,
+      skills: skills,
+      resumeFile: resume,
+      integrityStatus: "Clean / Verified",
+      interviews: []
+    };
+
+    candidates.unshift({
+      name: employeeUser.name,
+      college: employeeUser.college,
+      degree: employeeUser.degree,
+      target: employeeUser.target,
+      skills: employeeUser.skills,
+      exp: parseInt(employeeUser.experience),
+      integrity: employeeUser.integrityStatus,
+      resume: employeeUser.resumeFile
+    });
+
+    currentRole = 'employee';
+    closeModal();
+    launchApp();
+    showTab('skillcalc');
+  });
+
+  onboardRecForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    recruiterUser = {
+      name: document.getElementById('rec-reg-name').value.trim(),
+      email: document.getElementById('rec-reg-email').value.trim(),
+      company: document.getElementById('rec-reg-company').value.trim(),
+      domain: document.getElementById('rec-reg-domain').value.trim(),
+      site: document.getElementById('rec-reg-site').value.trim()
+    };
+
+    currentRole = 'recruiter';
+    closeModal();
+    launchApp();
+    showTab('rec-candidates');
+  });
+
+  // Sync UI & Interview Invitations
+  function syncEmployeeUI(){
+    document.getElementById('feed-name').textContent = employeeUser.name;
+    document.getElementById('feed-headline').textContent = `${employeeUser.degree} · ${employeeUser.college}`;
+    document.getElementById('sidebar-target').textContent = employeeUser.target;
+    document.getElementById('prof-name').textContent = employeeUser.name;
+    document.getElementById('prof-headline').textContent = `${employeeUser.degree} · ${employeeUser.target} Candidate`;
+    document.getElementById('prof-sub').textContent = `${employeeUser.college} · Academic Verification Passed`;
+    document.getElementById('prof-target').textContent = employeeUser.target;
+    document.getElementById('prof-resume-status').textContent = `✓ ${employeeUser.resumeFile} (Uploaded and verified)`;
+    
+    document.getElementById('prof-skills-container').innerHTML = employeeUser.skills.map(s => `<span class="pill pill-matched">${s}</span>`).join('');
+    document.getElementById('calc-role-select').value = employeeUser.target;
+
+    renderProfileInterviews();
+  }
+
+  function renderProfileInterviews(){
+    const container = document.getElementById('profile-interview-list');
+    const badge = document.getElementById('interview-count-badge');
+    const feedCount = document.getElementById('feed-invite-count');
+    const quickNum = document.getElementById('quick-invite-num');
+    const dot = document.getElementById('nav-profile-dot');
+
+    const total = employeeUser.interviews.length;
+    badge.textContent = `${total} ${total === 1 ? 'Invitation' : 'Invitations'}`;
+    feedCount.textContent = `${total} Active`;
+    quickNum.textContent = total;
+
+    if(dot) dot.style.display = total > 0 ? 'block' : 'none';
+
+    if(total === 0){
+      container.innerHTML = `<div style="padding:16px; font-size:13px; color:var(--text-muted); background:#fff; border:1px dashed var(--border); border-radius:4px;">
+        No active interview invitations yet. High skill calculator scores and clean anti-AI assessments directly attract verified recruiters.
+      </div>`;
+      return;
+    }
+
+    container.innerHTML = employeeUser.interviews.map((inv, idx) => `
+      <div class="invite-card ${inv.status === 'Pending Response' ? 'new' : ''}">
+        <div class="invite-card-header">
+          <div>
+            <span class="invite-company">${inv.company}</span>
+            <span style="font-size:12px; color:var(--text-muted);"> · Sent by ${inv.sender}</span>
+          </div>
+          <span class="invite-meta">${inv.timestamp}</span>
+        </div>
+        <div style="font-size:12px; color:var(--brass-dark); font-weight:600; margin-bottom:6px;">
+          📅 Proposed: ${inv.date} &nbsp;·&nbsp; 💻 Format: ${inv.mode}
+        </div>
+        <div class="invite-body">${inv.message}</div>
+        <div class="invite-actions">
+          ${inv.status === 'Pending Response' ? `
+            <button class="btn-accept" onclick="respondInterview(${idx}, 'Accepted')">Accept & Confirm Slot</button>
+            <button class="btn-decline" onclick="respondInterview(${idx}, 'Declined')">Decline</button>
+          ` : `
+            <span class="badge ${inv.status === 'Accepted' ? 'badge-safe' : 'badge-flag'}" style="padding:5px 12px; font-size:12px;">
+              ${inv.status === 'Accepted' ? '✓ Slot Confirmed with Recruiter' : '✕ Declined'}
+            </span>
+          `}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function respondInterview(index, response){
+    employeeUser.interviews[index].status = response;
+    renderProfileInterviews();
+    alert(`You have ${response.toLowerCase()} the interview invitation with ${employeeUser.interviews[index].company}!`);
+  }
+
+  function updateProfileInterviewBadge(){
+    const dot = document.getElementById('nav-profile-dot');
+    if(dot && employeeUser.interviews.length > 0){
+      dot.style.display = 'block';
+    }
+  }
+
+  // Recruiter Send Interview Modal Handlers
+  let targetCandidateForInterview = null;
+
+  function openInterviewModal(candidateName){
+    targetCandidateForInterview = candidateName;
+    document.getElementById('modal-candidate-name').textContent = candidateName;
+    document.getElementById('int-company').value = recruiterUser.company;
+    document.getElementById('interview-modal').classList.remove('hidden');
+  }
+
+  function closeInterviewModal(){
+    document.getElementById('interview-modal').classList.add('hidden');
+  }
+
+  document.getElementById('send-interview-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const company = document.getElementById('int-company').value.trim();
+    const date = document.getElementById('int-date').value.trim();
+    const mode = document.getElementById('int-mode').value;
+    const msg = document.getElementById('int-msg').value.trim();
+
+    const newInvite = {
+      id: Date.now(),
+      company: company,
+      sender: recruiterUser.name,
+      date: date,
+      mode: mode,
+      message: msg,
+      status: "Pending Response",
+      timestamp: "Just now"
+    };
+
+    // If message is sent to the currently logged in student (or mock account), add directly to their profile
+    if(targetCandidateForInterview === employeeUser.name){
+      employeeUser.interviews.unshift(newInvite);
+    } else {
+      // In case another student was selected, push to logged in user as well so it's instantly testable
+      employeeUser.interviews.unshift({
+        ...newInvite,
+        message: `(Sent to ${targetCandidateForInterview}) ${msg}`
+      });
+    }
+
+    closeInterviewModal();
+    document.getElementById('send-interview-form').reset();
+    alert(`Interview invitation delivered directly into ${targetCandidateForInterview}'s profile! You can switch back to the Candidate view to inspect it.`);
+  });
+
+  // Skill Gap Analyzer & Roadmap
+  function updateSkillCalculator(){
+    const targetRole = document.getElementById('calc-role-select').value;
+    const benchmark = roleBenchmarks[targetRole] || roleBenchmarks["Backend Engineer"];
+    const userSkillsUpper = employeeUser.skills.map(s => s.toUpperCase());
+
+    const matched = [];
+    const missing = [];
+
+    benchmark.core.forEach(skill => {
+      if(userSkillsUpper.includes(skill.toUpperCase())) matched.push(skill);
+      else missing.push(skill);
+    });
+
+    const score = Math.round((matched.length / benchmark.core.length) * 100);
+    document.getElementById('calc-score-display').textContent = `${score}%`;
+    document.getElementById('feed-score').textContent = `${score}%`;
+
+    const matchedBox = document.getElementById('matched-skills-box');
+    matchedBox.innerHTML = matched.length 
+      ? matched.map(s => `<span class="pill pill-matched">✓ ${s}</span>`).join('') 
+      : '<span style="font-size:12px; color:var(--text-faint);">None verified yet.</span>';
+
+    const missingBox = document.getElementById('missing-skills-box');
+    missingBox.innerHTML = missing.length 
+      ? missing.map(s => `<span class="pill pill-missing">⚠ Missing: ${s}</span>`).join('') 
+      : '<span class="pill pill-matched">All required skills met!</span>';
+
+    const roadmapBox = document.getElementById('roadmap-box');
+    if(missing.length === 0){
+      roadmapBox.innerHTML = `<div style="grid-column:1/-1; padding:14px; background:#E2F0E7; border-radius:4px; font-size:13px; color:var(--success);">
+        <strong>Benchmark Met:</strong> Your profile covers all primary qualifications for ${targetRole}. Recruiters filtering for this stack see your profile at the top.
+      </div>`;
+    } else {
+      roadmapBox.innerHTML = missing.map(m => {
+        const item = benchmark.guides[m] || {
+          title: `${m} Production Essentials`,
+          rec: `Complete a core implementation project demonstrating ${m}.`
+        };
+        return `
+          <div class="missing-card">
+            <h4>${m} — ${item.title}</h4>
+            <p style="font-size:12.5px; color:var(--text-muted);">${item.rec}</p>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  document.getElementById('run-calculator-btn').addEventListener('click', updateSkillCalculator);
+  document.getElementById('calc-role-select').addEventListener('change', updateSkillCalculator);
+
+  // Anti-AI Proctoring
+  const editor = document.getElementById('proctor-editor');
+  const logTerminal = document.getElementById('proctor-log-terminal');
+  const shieldStatus = document.getElementById('shield-status');
+
+  function logViolation(message){
+    const time = new Date().toLocaleTimeString();
+    const entry = document.createElement('div');
+    entry.style.color = "#FF6B6B";
+    entry.textContent = `[INTEGRITY VIOLATION ${time}] ${message}`;
+    logTerminal.appendChild(entry);
+    logTerminal.scrollTop = logTerminal.scrollHeight;
+
+    employeeUser.integrityStatus = "Flagged: External Assistance Attempt";
+    shieldStatus.className = "badge badge-flag";
+    shieldStatus.textContent = "Shield: Violations Detected";
+
+    const found = candidates.find(c => c.name === employeeUser.name);
+    if(found) found.integrity = "Flagged";
+
+    const auditFeed = document.getElementById('audit-feed-list');
+    const item = document.createElement('div');
+    item.style = "padding:14px; border:1px solid var(--border); border-radius:6px; background:#FAFAF8; display:flex; justify-content:space-between; align-items:center;";
+    item.innerHTML = `
+      <div>
+        <strong>${employeeUser.name}</strong> — ${message}
+        <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Target: ${employeeUser.target} · Timestamp: ${time}</p>
+      </div>
+      <span class="badge badge-flag">Flagged</span>
+    `;
+    auditFeed.prepend(item);
+  }
+
+  editor.addEventListener('paste', (e) => {
+    e.preventDefault();
+    logViolation("Direct paste blocked! External code / LLM prompt pasting is forbidden.");
+  });
+
+  editor.addEventListener('copy', (e) => {
+    e.preventDefault();
+    logViolation("Copy blocked: test prompts cannot be exported to external AI tools.");
+  });
+
+  editor.addEventListener('keydown', (e) => {
+    if((e.ctrlKey || e.metaKey) && e.key === 'v'){
+      e.preventDefault();
+      logViolation("Ctrl+V hotkey attempt blocked.");
+    }
+  });
+
+  window.addEventListener('blur', () => {
+    if(!document.getElementById('view-proctor').classList.contains('hidden')){
+      logViolation("Window switched / blur detected! External tabs or applications were accessed.");
+    }
+  });
+
+  document.getElementById('reset-proctor-btn').addEventListener('click', () => {
+    logTerminal.innerHTML = `[SYSTEM ${new Date().toLocaleTimeString()}] Audit reset.<br>`;
+    shieldStatus.className = "badge badge-safe";
+    shieldStatus.textContent = "Shield: Proctored";
+    employeeUser.integrityStatus = "Clean / Verified";
+    const found = candidates.find(c => c.name === employeeUser.name);
+    if(found) found.integrity = "Clean / Verified";
+  });
+
+  function submitAssessment(){
+    if(editor.value.trim().length < 25){
+      alert("Please provide a thorough written answer before submitting.");
+      return;
+    }
+    alert(`Assessment submitted! Recorded status: ${employeeUser.integrityStatus}`);
+    showTab('feed');
+  }
+
+  // Recruiter Table & Direct Message Action Trigger
+  function renderRecruiterTable(){
+    const keyword = document.getElementById('rec-filter-keyword').value.toLowerCase();
+    const role = document.getElementById('rec-filter-role').value;
+    const reqSkill = document.getElementById('rec-filter-skill').value.toUpperCase();
+    const integrity = document.getElementById('rec-filter-integrity').value;
+
+    const tbody = document.getElementById('rec-candidate-rows');
+    tbody.innerHTML = '';
+
+    const filtered = candidates.filter(c => {
+      const matchKeyword = !keyword || c.name.toLowerCase().includes(keyword) || c.college.toLowerCase().includes(keyword);
+      const matchRole = !role || c.target === role;
+      const matchSkill = !reqSkill || c.skills.some(s => s.toUpperCase() === reqSkill);
+      const matchIntegrity = !integrity || c.integrity === integrity;
+      return matchKeyword && matchRole && matchSkill && matchIntegrity;
+    });
+
+    if(filtered.length === 0){
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:24px;">No candidates match your active recruiter criteria.</td></tr>`;
+      return;
+    }
+
+    filtered.forEach(c => {
+      const tr = document.createElement('tr');
+      const isClean = c.integrity.includes('Clean');
+      tr.innerHTML = `
+        <td><strong>${c.name}</strong></td>
+        <td>${c.college}<br><span style="font-size:11px; color:var(--text-muted);">${c.degree}</span></td>
+        <td>${c.target}</td>
+        <td>${c.skills.slice(0,3).map(s => `<span class="pill pill-matched" style="font-size:10.5px;">${s}</span>`).join(' ')}</td>
+        <td><span class="badge ${isClean ? 'badge-safe' : 'badge-flag'}">${c.integrity}</span></td>
+        <td><span style="color:var(--brass-dark); text-decoration:underline; font-size:11.5px; cursor:pointer;">${c.resume}</span></td>
+        <td>
+          <button class="btn-primary" style="padding:6px 12px; font-size:11px; width:auto; margin-top:0;" onclick="openInterviewModal('${c.name}')">
+            Send Interview
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('rec-filter-keyword').addEventListener('input', renderRecruiterTable);
+  document.getElementById('rec-filter-role').addEventListener('change', renderRecruiterTable);
+  document.getElementById('rec-filter-skill').addEventListener('change', renderRecruiterTable);
+  document.getElementById('rec-filter-integrity').addEventListener('change', renderRecruiterTable);
+
+  // Recruiter Job Post
+  document.getElementById('rec-post-job-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('job-post-title').value.trim();
+    const meta = document.getElementById('job-post-meta').value.trim();
+    const tags = document.getElementById('job-post-tags').value.split(',').map(s => s.trim()).filter(Boolean);
+
+    jobs.unshift({
+      co: recruiterUser.company.slice(0,2).toUpperCase(),
+      title: title,
+      company: recruiterUser.company,
+      meta: meta,
+      tags: tags
+    });
+
+    renderJobs();
+    alert(`Job posting "${title}" published! Candidates can now see it in their matching recommendations.`);
+    document.getElementById('rec-post-job-form').reset();
+    showTab('rec-candidates');
+  });
+
+  // Posts & Jobs Rendering
+  function renderPosts(){
+    document.getElementById('posts-list').innerHTML = posts.map((p,i) => `
+      <div class="card post">
+        <div class="post-head">
+          <img class="avatar" src="https://i.pravatar.cc/80?img=${p.avatar}">
+          <div class="who">
+            <h4>${p.name}</h4>
+            <p>${p.headline}</p>
+            <span style="font-size:11px; color:var(--text-faint);">${p.time}</span>
+          </div>
+        </div>
+        <div class="post-body">${p.text}</div>
+        <div class="post-actions">
+          <button class="post-action ${p.liked?'liked':''}" onclick="toggleLike(${i})">♥ Like (${p.likes})</button>
+          <button class="post-action">💬 Comment</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function toggleLike(i){
+    posts[i].liked = !posts[i].liked;
+    posts[i].likes += posts[i].liked ? 1 : -1;
+    renderPosts();
+  }
+
+  function renderJobs(){
+    document.getElementById('jobs-list').innerHTML = jobs.map(j => `
+      <div class="job-card">
+        <div class="j-logo">${j.co}</div>
+        <div class="j-body">
+          <h3>${j.title}</h3>
+          <div class="j-meta">${j.company} · ${j.meta}</div>
+          <div style="margin-top:6px;">${j.tags.map(t=>`<span class="pill pill-matched" style="font-size:10px;">${t}</span>`).join(' ')}</div>
+        </div>
+        <button class="btn-apply" onclick="this.textContent='Applied';">Quick Apply</button>
+      </div>
+    `).join('');
+  }
+
+  const postInput = document.getElementById('post-input');
+  const postBtn = document.getElementById('post-btn');
+  postInput.addEventListener('input', () => {
+    postBtn.classList.toggle('enabled', postInput.value.trim().length > 0);
+  });
+  postBtn.addEventListener('click', () => {
+    if(!postInput.value.trim()) return;
+    posts.unshift({
+      name: employeeUser.name,
+      headline: `${employeeUser.degree} · ${employeeUser.target}`,
+      time: "Just now",
+      avatar: 13,
+      text: postInput.value.trim(),
+      likes: 0,
+      liked: false
+    });
+    postInput.value = '';
+    postBtn.classList.remove('enabled');
+    renderPosts();
+  });
+
+  document.getElementById('profile-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.getElementById('profile-dropdown').classList.toggle('open');
+  });
+  document.addEventListener('click', () => {
+    document.getElementById('profile-dropdown').classList.remove('open');
+  });
+
+  renderPosts();
+  renderJobs();
+</script>
+</body>
+</html>
