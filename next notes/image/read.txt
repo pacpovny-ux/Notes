@@ -1,0 +1,19 @@
+it is used to load image as need to consume less data and efficient
+import image
+then add hostname at next.config.mjs
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+    images: {
+        remotePatterns: [
+          {
+            protocol: 'http',
+            hostname: 'www.menucool.com',
+            port: '', 
+          },
+        ],
+      },
+};
+
+export default nextConfig;
+add src in image tag
+image must give width hieght

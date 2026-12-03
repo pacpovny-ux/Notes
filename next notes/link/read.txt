@@ -1,0 +1,4 @@
+used to not reload the link
+used in main js file
+first import link
+then replace a or div to link

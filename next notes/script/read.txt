@@ -1,0 +1,4 @@
+used to inject javascript file in js
+used in components
+first import script 
+then in script tag write {`alert("hh)`}
