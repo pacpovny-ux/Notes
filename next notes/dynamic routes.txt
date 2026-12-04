@@ -1,0 +1,87 @@
+https://github.com/CodeWithHarry/Sigma-Web-Dev-Course/tree/main/Video%20128/dynamic-routes
+used to custom error message custom not found message custom routes
+In Next.js, dynamic routes allow you to create multiple pages using a single file, where part of the URL changes dynamically.
+
+Let's understand with an example.
+1. Why do we need dynamic routes?
+Suppose you're creating a website with 100 products.
+
+You want different URLs for each product:
+/products/1
+/products/2
+/products/3
+/products/4
+You could create 100 separate pages, but that's inefficient.
+
+Instead, you can create one dynamic route that handles all these URLs.
+2. How to create a dynamic route?
+In Next.js App Router, create a folder using square brackets [].
+
+app
+
+products
+
+\[id\] (Dynamic folder)
+
+page.js
+
+Here, [id] is a dynamic route.
+
+For example:
+- /products/1
+- /products/2
+- /products/100
+All three URLs use the same page.js file.
+3. How to get the dynamic ID?
+Inside app/products/[id]/page.js:
+export default async function Product({ params }) {
+  const { id } = await params;
+
+  return (
+    <h1>Product ID: {id}</h1>
+  );
+}
+Important: In modern Next.js, params is asynchronous, so we use await params.
+
+Now see what happens:
+Try dynamic routes
+Change the product ID in the URL.
+
+URL
+/products/
+Enter product ID
+
+[Input placeholder: Enter ID] (Current value unavailable.)
+
+PAGE OUTPUT
+
+Product ID:
+
+The value of id changes depending on the URL.
+4. What is the use of dynamic routes in real projects?
+Imagine an e-commerce website:
+URL	Dynamic ID
+/products/101	101
+/products/102	102
+/products/103	103
+
+
+You can use that ID to fetch the corresponding product from a database.
+
+For example:
+const product = await db.product.findUnique({
+  where: { id: Number(id) }
+});
+Now every product has its own page without creating separate files.
+5. Other types of dynamic routes
+Next.js supports three common patterns:
+Folder name	Meaning
+[id]	One dynamic URL segment
+[...slug]	One or more URL segments
+[[...slug]]	Optional URL segments
+
+
+Example:
+- [id] → /blog/hello
+- [...slug] → /blog/2026/hello
+- [[...slug]] → /blog or /blog/2026/hello
