@@ -1,0 +1,6 @@
+used to create seperate database ie like google or and other login for unique users
+install the auth "npm install next-auth"
+wrap session wrapper in layout.js
+create folder of this directory"api/auth/[...nextauth]/route.js" and follow given route.js
+paste page.js
+create .env.local file (it can only be access locally to access type "process.env.") paste client id and secret id 
