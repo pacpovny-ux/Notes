@@ -48,14 +48,14 @@ const App = () => {
             />
             <button className="cursor-pointer">Save</button>
           </div>
-          <div className="main w-[80%] flex flex-col gap-1 relative top-2.5">
+          <div className="main w-screen flex flex-col gap-1 ">
             <div className="cont h-8 font-bold text-2xl">Your Passwards</div>
             <div className="cont1 h-full flex flex-col">No passwards to show
             </div>
           </div>
         </div>
-        <div className="second grow-2 w-full bg-emerald-100 flex flex-col border-4 justify-center items-center py-24">
-          <div className="show w-4/6 bg-green-700 flex px-2 gap-14 ">
+        <div className="second grow-2 w-screen bg-emerald-100 flex flex-col justify-top border-4 items-center">
+          <div className="show  bg-green-700 flex px-2 gap-14 ">
             <div className='flex flex-7 justify-center items-center'>
               <h1 className='font-bold text-white'>Site</h1>
             </div>
@@ -63,8 +63,8 @@ const App = () => {
             <h1 className='font-bold text-white flex-1'>Passward</h1>
             <h1 className='font-bold text-white flex-1'>Action</h1>
           </div>
-          <div className="show2 w-4/6 bg-green-300 flex px-2 gap-14">
-          <div className='flex flex-7 justify-center items-center'>
+          <div className="show2  bg-green-300 flex px-2 gap-14">
+            <div className='flex flex-7 justify-center items-center'>
               <h1 className='font-bold text-white'>Site</h1>
             </div>
             <h1 className='font-bold text-white flex-1'>Username</h1>
