@@ -47,7 +47,7 @@ function App() {
         <div className="main overflow-auto h-auto m-4 bg-white w-6/12 shadow-2xl rounded-2xl flex flex-col items-center gap-5">
           <h6 className='text-3xl font-bold font-sans m-2 text-black'>Todos App</h6>
           <div className="cont flex gap-5 px-5 max-h-11 w-full">
-            <input type="text" name="todo" className='text-black flex-1 p-2 border outline-none box-border' onChange={k} />
+            <input type="text" value={data} className='text-black flex-1 p-2 border outline-none box-border' onChange={k} />
             <button className='bg-blue-800 text-black w-24 box-border cursor-pointer' type="button" onClick={h}>{edits}</button>
           </div>
           <div className="info flex-col h-12 p-2 w-full justify-center items-start">
