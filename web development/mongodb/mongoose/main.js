@@ -17,7 +17,7 @@ app.get('/', (req, res) => {
 app.get('/a', async (req, res) => { 
     let todo = await Todo.findOne({})
     console.log(todo)
-    res.json({title: todo.title, desc: todo.desc})
+    res.json({title: todo.title, desc:todo.desc,salary:todo.salary})
 })
 
 

@@ -4,7 +4,8 @@ const TodoSchema = new mongoose.Schema({
     title: {type: String, required: true, default: "Hey"},
     desc: String,
     isDone: Boolean,
-    days: Number
+    days: Number,
+    salary:Number
 });
 
 export const Todo = mongoose.model('Todo', TodoSchema);

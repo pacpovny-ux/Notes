@@ -20,12 +20,16 @@ const App = () => {
   const [edits, setedits] = useState("Save")
   const [bools, setbools] = useState(true)
   const [editIndex, setEditIndex] = useState(null)
+  const getPasswords = async () => {
+    let req = await fetch("http://localhost:3000/")
+    let passwords = await req.json()
+    setdata(passwords)
+  }
+
 
   useEffect(() => {
-    
-    
+    getPasswords()
   }, [])
-  
 
   useEffect(() => {
     if (data.length === 0) {
@@ -34,13 +38,6 @@ const App = () => {
       setBOOl(false)
     }
   }, [data])
-
-  useEffect(() => {
-    const savedPasswords = localStorage.getItem("passwords")
-    if (savedPasswords) {
-      setdata(JSON.parse(savedPasswords))
-    }
-  }, [])
 
   const urlf = (e) => {
     seturl(e.target.value)
@@ -54,7 +51,7 @@ const App = () => {
     setpassword(e.target.value)
   }
 
-  const save = () => {
+  const save = async () => {
     if (url.trim() === "" || username.trim() === "" || password.trim() === "") {
       alert("Please fill in all fields")
       return
@@ -77,6 +74,7 @@ const App = () => {
       updatedData = [...data, updatedItem]
     }
 
+    await fetch("http://localhost:3000/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({updatedData}) })
     setdata(updatedData)
     localStorage.setItem("passwords", JSON.stringify(updatedData))
 
@@ -94,9 +92,10 @@ const App = () => {
     setEditIndex(index)
   }
 
-  const deletes = (e) => {
+  const deletes = async (e) => {
     const news = data.filter((item, index) => index !== e)
     setdata(news)
+     await fetch("http://localhost:3000/", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify(e) })
     localStorage.setItem("passwords", JSON.stringify(news))
   }
 
@@ -166,7 +165,7 @@ const App = () => {
                 onClick={view}
               >
                 <h1
-                  style={{ display: bools ?"none": "block" }}
+                  style={{ display: bools ? "none" : "block" }}
                   className='absolute w-6 h-6 text-2xl font-bold bottom-[5.5px]'
                 >
                   /
