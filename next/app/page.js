@@ -1,6 +1,6 @@
 
 "use client"
-import React from 'react'
+import React, { lazy } from 'react'
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbars'
 import Footer from './components/footer'
@@ -20,6 +20,8 @@ const App = () => {
   const [edits, setedits] = useState("Save")
   const [bools, setbools] = useState(false)
   const [editIndex, setEditIndex] = useState(null)
+  const [k, setk] = useState(false)
+  const [views, setviews] = useState("")
 
   useEffect(() => {
     if (data.length === 0) {
@@ -47,6 +49,41 @@ const App = () => {
   const passwardf = (e) => {
     setpassword(e.target.value)
   }
+  useEffect(() => {
+    const save = () => {
+    if (url.trim() === "" || username.trim() === "" || password.trim() === "") {
+      alert("Please fill in all fields")
+      return
+    }
+
+    const updatedItem = {
+      Url: url,
+      Username: username,
+      Passward: password,
+      show: "*".repeat(password.length),
+    }
+
+    let updatedData
+    if (editIndex !== null) {
+      updatedData = data.map((item, idx) =>
+        idx === editIndex ? updatedItem : item
+      )
+      setEditIndex(null)
+    } else {
+      updatedData = [...data, updatedItem]
+    }
+
+    setdata(updatedData)
+    localStorage.setItem("passwords", JSON.stringify(updatedData))
+
+    seturl("")
+    setusername("")
+    setpassword("")
+    setedits("Save")
+  }
+   
+  }, [])
+  
 
   const save = () => {
     if (url.trim() === "" || username.trim() === "" || password.trim() === "") {
@@ -96,14 +133,24 @@ const App = () => {
 
   const view = () => {
     setbools(!bools)
+    setk(!k)
+    let a = ""
+    for (let i = 0; i < password.length; i++) {
+      
+      a = a + "*"
+    }
+    setviews(a)
+
   }
+  
+
 
   return (
     <div className='h-full w-full flex flex-col'>
 
       <Navbar />
 
-      <div className='w-full h-full bg-emerald-100 flex flex-col justify-center items-center'>
+      <div className='h-auto bg-emerald-100 flex flex-col justify-center items-center'>
         <h3 className='text-3xl'>
           <span className='text-emerald-600 font-bold'>&lt;</span>
           <span className='text-black font-bold'>Pass</span>
@@ -112,9 +159,9 @@ const App = () => {
         <h3>Your Complete Passward Solution</h3>
       </div>
 
-      <div className='flex flex-col flex-1 w-full '>
+      <div className='flex flex-5 flex-col w-full h-full bg-emerald-100'>
 
-        {/* <div className="first bg-emerald-100 flex-1 w-full min-h-75 gap-6 flex flex-col justify-center items-center">
+        <div className="first w-full gap-6 flex flex-col justify-center items-center">
 
           <div className='w-[90%] sm:w-8/12 max-w-3xl rounded-2xl border-2 flex justify-center border-green-400'>
             <input
@@ -141,7 +188,7 @@ const App = () => {
             <div className='border-2 border-green-400 w-4/12 rounded-2xl flex justify-center items-center relative'>
               <input
                 type="text"
-                value={password}
+                value={k ? views : password}
                 placeholder='Enter Passward'
                 className='w-[80%] outline-none'
                 onChange={passwardf}
@@ -189,9 +236,9 @@ const App = () => {
             </div>
 
           </div>
-        </div> */}
+        </div>
 
-        <div className="second flex flex-1 min-h-75 w-full bg-emerald-100 flex-col justify-start items-center">
+        <div className="second flex w-full bg-emerald-100 flex-col justify-start items-center">
 
           <div className='w-full max-w-6xl px-4'>
 
@@ -217,7 +264,7 @@ const App = () => {
 
             </div>
 
-            <div className='overflow-y-auto h-72'>
+            <div className='overflow-y-auto h-60'>
 
               {data.map((item, index) => (
 
@@ -225,7 +272,6 @@ const App = () => {
                   key={index}
                   className="show2 bg-green-300 flex px-2 justify-center gap-11 sm:gap-14 border-2 border-green-500"
                 >
-
                   <div className='flex sm:flex-7 justify-center items-center'>
                     <h1 className='text-black text-[20px]'>
                       {item.Url}
