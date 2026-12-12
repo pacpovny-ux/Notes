@@ -1,13 +1,13 @@
 
 "use client"
 import React, { lazy } from 'react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import Navbar from './components/Navbars'
 import Footer from './components/footer'
 import { defineElement } from "@lordicon/element";
 
-
 const App = () => {
+  const ref = useRef()
   useEffect(() => {
     defineElement();
   }, [])
@@ -18,10 +18,14 @@ const App = () => {
   const [BOOl, setBOOl] = useState(false)
   const [data, setdata] = useState([])
   const [edits, setedits] = useState("Save")
-  const [bools, setbools] = useState(false)
+  const [bools, setbools] = useState(true)
   const [editIndex, setEditIndex] = useState(null)
-  const [k, setk] = useState(false)
-  const [views, setviews] = useState("")
+
+  useEffect(() => {
+    
+    
+  }, [])
+  
 
   useEffect(() => {
     if (data.length === 0) {
@@ -49,41 +53,6 @@ const App = () => {
   const passwardf = (e) => {
     setpassword(e.target.value)
   }
-  useEffect(() => {
-    const save = () => {
-    if (url.trim() === "" || username.trim() === "" || password.trim() === "") {
-      alert("Please fill in all fields")
-      return
-    }
-
-    const updatedItem = {
-      Url: url,
-      Username: username,
-      Passward: password,
-      show: "*".repeat(password.length),
-    }
-
-    let updatedData
-    if (editIndex !== null) {
-      updatedData = data.map((item, idx) =>
-        idx === editIndex ? updatedItem : item
-      )
-      setEditIndex(null)
-    } else {
-      updatedData = [...data, updatedItem]
-    }
-
-    setdata(updatedData)
-    localStorage.setItem("passwords", JSON.stringify(updatedData))
-
-    seturl("")
-    setusername("")
-    setpassword("")
-    setedits("Save")
-  }
-   
-  }, [])
-  
 
   const save = () => {
     if (url.trim() === "" || username.trim() === "" || password.trim() === "") {
@@ -131,18 +100,15 @@ const App = () => {
     localStorage.setItem("passwords", JSON.stringify(news))
   }
 
+  useEffect(() => {
+
+  }, [])
+
   const view = () => {
     setbools(!bools)
-    setk(!k)
-    let a = ""
-    for (let i = 0; i < password.length; i++) {
-      
-      a = a + "*"
-    }
-    setviews(a)
 
   }
-  
+
 
 
   return (
@@ -187,8 +153,9 @@ const App = () => {
 
             <div className='border-2 border-green-400 w-4/12 rounded-2xl flex justify-center items-center relative'>
               <input
-                type="text"
-                value={k ? views : password}
+                type={bools ? "text" : "password"}
+                // ref={ref}
+                value={password}
                 placeholder='Enter Passward'
                 className='w-[80%] outline-none'
                 onChange={passwardf}
@@ -199,7 +166,7 @@ const App = () => {
                 onClick={view}
               >
                 <h1
-                  style={{ display: bools ? "block" : "none" }}
+                  style={{ display: bools ?"none": "block" }}
                   className='absolute w-6 h-6 text-2xl font-bold bottom-[5.5px]'
                 >
                   /
