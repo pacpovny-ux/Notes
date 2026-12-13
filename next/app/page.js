@@ -5,6 +5,9 @@ import { useEffect, useState, useRef } from 'react'
 import Navbar from './components/Navbars'
 import Footer from './components/footer'
 import { defineElement } from "@lordicon/element";
+import { uuidv7 } from "uuidv7";
+
+const result = uuidv7();
 
 const App = () => {
   const ref = useRef()
@@ -21,9 +24,10 @@ const App = () => {
   const [bools, setbools] = useState(true)
   const [editIndex, setEditIndex] = useState(null)
   const getPasswords = async () => {
-    let req = await fetch("http://localhost:3000/")
+    let req = await fetch("http://localhost:3001/")
     let passwords = await req.json()
     setdata(passwords)
+    console.log()
   }
 
 
@@ -74,9 +78,9 @@ const App = () => {
       updatedData = [...data, updatedItem]
     }
 
-    await fetch("http://localhost:3000/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({updatedData}) })
+    await fetch("http://localhost:3001/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({...updatedData,id:result}) })
     setdata(updatedData)
-    localStorage.setItem("passwords", JSON.stringify(updatedData))
+    console.log(updatedData)
 
     seturl("")
     setusername("")
@@ -84,24 +88,27 @@ const App = () => {
     setedits("Save")
   }
 
-  const edit = (index) => {
-    seturl(data[index].Url)
-    setusername(data[index].Username)
-    setpassword(data[index].Passward)
+  const edit = (id) => {
+    seturl(data[id].Url)
+    setusername(data[id].Username)
+    setpassword(data[id].Passward)
     setedits("Update")
-    setEditIndex(index)
+    setEditIndex(id)
   }
 
-  const deletes = async (e) => {
-    const news = data.filter((item, index) => index !== e)
+  const deletes = async (index) => {
+    const news = data.filter((item, index) => index !== index)
     setdata(news)
-     await fetch("http://localhost:3000/", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify(e) })
-    localStorage.setItem("passwords", JSON.stringify(news))
-  }
 
-  useEffect(() => {
-
-  }, [])
+    const response = await fetch("http://localhost:3001/", {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({id:data.id})
+    })
+    
+}
 
   const view = () => {
     setbools(!bools)
@@ -232,10 +239,10 @@ const App = () => {
 
             <div className='overflow-y-auto h-60'>
 
-              {data.map((item, index) => (
+              {data.map((item, id,index) => (
 
                 <div
-                  key={index}
+                  key={id}
                   className="show2 bg-green-300 flex px-2 justify-center gap-11 sm:gap-14 border-2 border-green-500"
                 >
                   <div className='flex sm:flex-7 justify-center items-center'>
@@ -258,7 +265,7 @@ const App = () => {
 
                       <button
                         className='cursor-pointer'
-                        onClick={() => edit(index)}
+                        onClick={() => edit(id)}
                       >
                         <lord-icon
                           src="/edit.json"

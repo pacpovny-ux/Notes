@@ -12,10 +12,10 @@ const url = process.env.MONGO_URI;
 const client = new MongoClient(url);
 client.connect();
 
-// App & Database
+// App & Database  
 const dbName = process.env.DB_NAME 
 const app = express()
-const port = 3000 
+const port = 3001 
 
 // Middleware
 app.use(bodyparser.json())

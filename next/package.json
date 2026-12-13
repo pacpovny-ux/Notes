@@ -14,7 +14,8 @@
     "mongoose": "^9.13.4",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "uuidv7": "^1.2.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
