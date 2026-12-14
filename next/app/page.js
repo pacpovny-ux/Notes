@@ -7,8 +7,6 @@ import Footer from './components/footer'
 import { defineElement } from "@lordicon/element";
 import { uuidv7 } from "uuidv7";
 
-const result = uuidv7();
-
 const App = () => {
   const ref = useRef()
   useEffect(() => {
@@ -27,8 +25,8 @@ const App = () => {
     let req = await fetch("http://localhost:3001/")
     let passwords = await req.json()
     setdata(passwords)
-    console.log()
   }
+
 
 
   useEffect(() => {
@@ -56,12 +54,19 @@ const App = () => {
   }
 
   const save = async () => {
+    const result = uuidv7();
     if (url.trim() === "" || username.trim() === "" || password.trim() === "") {
       alert("Please fill in all fields")
       return
     }
-
     const updatedItem = {
+      id: result,
+      Url: url,
+      Username: username,
+      Passward: password,
+    }
+    const updatedsItem = {
+      id: result,
       Url: url,
       Username: username,
       Passward: password,
@@ -70,25 +75,31 @@ const App = () => {
 
     let updatedData
     if (editIndex !== null) {
+      await fetch("http://localhost:3001/", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ id: data[editIndex].id })
+      })
       updatedData = data.map((item, idx) =>
-        idx === editIndex ? updatedItem : item
+        idx === editIndex ? updatedsItem : item
       )
       setEditIndex(null)
     } else {
-      updatedData = [...data, updatedItem]
+      updatedData = [...data, updatedsItem]
     }
-
-    await fetch("http://localhost:3001/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({...updatedData,id:result}) })
+    await fetch("http://localhost:3001/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updatedItem) })
+    console.log(editIndex)
     setdata(updatedData)
-    console.log(updatedData)
-
     seturl("")
     setusername("")
     setpassword("")
     setedits("Save")
+
   }
 
-  const edit = (id) => {
+  const edit = async (id) => {
     seturl(data[id].Url)
     setusername(data[id].Username)
     setpassword(data[id].Passward)
@@ -96,27 +107,23 @@ const App = () => {
     setEditIndex(id)
   }
 
-  const deletes = async (index) => {
-    const news = data.filter((item, index) => index !== index)
+  const deletes = async (i) => {
+    const news = data.filter((item, index) => index !== i)
     setdata(news)
-
     const response = await fetch("http://localhost:3001/", {
-        method: "DELETE",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({id:data.id})
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ id: data[i].id })
     })
-    
-}
 
-  const view = () => {
-    setbools(!bools)
 
   }
 
-
-
+  const view = () => {
+    setbools(!bools)
+  }
   return (
     <div className='h-full w-full flex flex-col'>
 
@@ -131,7 +138,7 @@ const App = () => {
         <h3>Your Complete Passward Solution</h3>
       </div>
 
-      <div className='flex flex-5 flex-col w-full h-full bg-emerald-100'>
+      <div className='flex flex-5 flex-col w-full h-full  bg-emerald-100'>
 
         <div className="first w-full gap-6 flex flex-col justify-center items-center">
 
@@ -195,7 +202,7 @@ const App = () => {
             <span>{edits}</span>
           </button>
 
-          <div className="main w-full max-w-6xl px-4 sm:px-8 flex flex-col gap-1">
+          <div className="main max-w-7xl px-4 flex flex-col gap-1">
 
             <div className="cont h-8 w-full font-bold text-[11px] sm:text-2xl">
               Your Passwards
@@ -207,89 +214,65 @@ const App = () => {
             >
               No passwards to show
             </div>
+            <table className='table-fixed w-full border-2 bg-green-700'>
+                <thead className='sticky top-0'>
+                  <tr>
+                    <th className='w-2/7'>Site</th>
+                    <th className='w-2/7'>Username</th>
+                    <th className='w-2/7'>Password</th>
+                    <th className='w-1/7'>Action</th>
+
+                  </tr>
+                </thead>
+              </table>
 
           </div>
         </div>
 
-        <div className="second flex w-full bg-emerald-100 flex-col justify-start items-center">
+        <div className="second flex w-full h-64 bg-emerald-100 flex-col justify-start items-center">
 
-          <div className='w-full max-w-6xl px-4'>
+          <div className='w-full max-w-7xl h-full px-4'>
 
-            <div className="show bg-green-700 flex justify-center gap-11 px-2 sm:gap-14">
+            <div className='overflow-y-auto w-full h-full'>
 
-              <div className='flex sm:flex-7 justify-center items-center'>
-                <h1 className='font-bold text-white sm:text-[17px] text-[11px]'>
-                  Site
-                </h1>
-              </div>
+              {data.map((item, index, id) => (
 
-              <h1 className='font-bold text-white sm:text-[17px] text-[11px] sm:flex-1'>
-                Username
-              </h1>
+                <table key={index} className="w-full bg-green-200">
+                  <tbody>
+                    <tr>
+                      <td className='border-2 w-2/7 break-all'>{item.Url}</td>
+                      <td className='border-2 w-2/7 break-all' >{item.Username}</td>
+                      <td className='border-2 w-2/7 break-all' >{item.show}</td>
+                      <td className='border-2 w-1/7 '>
+                        <span className='flex gap-1 h-12 w-15'>
 
-              <h1 className='font-bold text-white sm:text-[17px] text-[11px] sm:flex-1'>
-                Passward
-              </h1>
+                          <button
+                            className='cursor-pointer'
+                            onClick={() => edit(index)}
+                          >
+                            <lord-icon
+                              src="/edit.json"
+                              trigger="hover"
+                              style={{ width: "27px", height: "27px" }}
+                            />
+                          </button>
 
-              <h1 className='font-bold text-white sm:text-[17px] text-[11px] sm:flex-1'>
-                Action
-              </h1>
+                          <button
+                            className='cursor-pointer'
+                            onClick={() => deletes(index)}
+                          >
+                            <lord-icon
+                              src="/delete.json"
+                              trigger="hover"
+                              style={{ width: "27px", height: "27px" }}
+                            />
+                          </button>
 
-            </div>
+                        </span></td>
 
-            <div className='overflow-y-auto h-60'>
-
-              {data.map((item, id,index) => (
-
-                <div
-                  key={id}
-                  className="show2 bg-green-300 flex px-2 justify-center gap-11 sm:gap-14 border-2 border-green-500"
-                >
-                  <div className='flex sm:flex-7 justify-center items-center'>
-                    <h1 className='text-black text-[20px]'>
-                      {item.Url}
-                    </h1>
-                  </div>
-
-                  <h1 className='text-black sm:flex-1 text-[20px]'>
-                    {item.Username}
-                  </h1>
-
-                  <h1 className='text-black sm:flex-1 text-[20px]'>
-                    {item.show}
-                  </h1>
-
-                  <h1 className='text-black sm:flex-1 text-[20px]'>
-
-                    <span className='flex gap-2 h-12 w-15'>
-
-                      <button
-                        className='cursor-pointer'
-                        onClick={() => edit(id)}
-                      >
-                        <lord-icon
-                          src="/edit.json"
-                          trigger="hover"
-                          style={{ width: "27px", height: "27px" }}
-                        />
-                      </button>
-
-                      <button
-                        className='cursor-pointer'
-                        onClick={() => deletes(index)}
-                      >
-                        <lord-icon
-                          src="/delete.json"
-                          trigger="hover"
-                          style={{ width: "27px", height: "27px" }}
-                        />
-                      </button>
-
-                    </span>
-
-                  </h1>
-
-                </div>
+                    </tr>
+                  </tbody>
+                </table>
 
               ))}
 
