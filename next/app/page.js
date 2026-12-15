@@ -21,6 +21,7 @@ const App = () => {
   const [edits, setedits] = useState("Save")
   const [bools, setbools] = useState(true)
   const [editIndex, setEditIndex] = useState(null)
+  const [boold, setboold] = useState(false)
   const getPasswords = async () => {
     let req = await fetch("http://localhost:3001/")
     let passwords = await req.json()
@@ -65,13 +66,6 @@ const App = () => {
       Username: username,
       Passward: password,
     }
-    const updatedsItem = {
-      id: result,
-      Url: url,
-      Username: username,
-      Passward: password,
-      show: "*".repeat(password.length),
-    }
 
     let updatedData
     if (editIndex !== null) {
@@ -83,11 +77,11 @@ const App = () => {
         body: JSON.stringify({ id: data[editIndex].id })
       })
       updatedData = data.map((item, idx) =>
-        idx === editIndex ? updatedsItem : item
+        idx === editIndex ? updatedItem : item
       )
       setEditIndex(null)
     } else {
-      updatedData = [...data, updatedsItem]
+      updatedData = [...data, updatedItem]
     }
     await fetch("http://localhost:3001/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updatedItem) })
     console.log(editIndex)
@@ -124,6 +118,14 @@ const App = () => {
   const view = () => {
     setbools(!bools)
   }
+  const viewb = () => {
+    setboold(!boold)
+  }
+  const copy = async(text) => {
+    await navigator.clipboard.writeText(text)
+    
+  }
+  
   return (
     <div className='h-full w-full flex flex-col'>
 
@@ -215,16 +217,16 @@ const App = () => {
               No passwards to show
             </div>
             <table className='table-fixed w-full border-2 bg-green-700'>
-                <thead className='sticky top-0'>
-                  <tr>
-                    <th className='w-2/7'>Site</th>
-                    <th className='w-2/7'>Username</th>
-                    <th className='w-2/7'>Password</th>
-                    <th className='w-1/7'>Action</th>
+              <thead className='sticky top-0'>
+                <tr>
+                  <th className='w-2/7'>Site</th>
+                  <th className='w-2/7'>Username</th>
+                  <th className='w-2/7'>Password</th>
+                  <th className='w-1/7'>Action</th>
 
-                  </tr>
-                </thead>
-              </table>
+                </tr>
+              </thead>
+            </table>
 
           </div>
         </div>
@@ -239,13 +241,24 @@ const App = () => {
 
                 <table key={index} className="w-full bg-green-200">
                   <tbody>
-                    <tr>
-                      <td className='border-2 w-2/7 break-all'>{item.Url}</td>
-                      <td className='border-2 w-2/7 break-all' >{item.Username}</td>
-                      <td className='border-2 w-2/7 break-all' >{item.show}</td>
-                      <td className='border-2 w-1/7 '>
-                        <span className='flex gap-1 h-12 w-15'>
-
+                    <tr className='flex '>
+                      <td className='border-2 items-center flex justify-between p-2 w-2/7 break-all'><span>{item.Url}</span><span><button onClick={()=>copy(item.Url)} className='cursor-pointer'><lord-icon
+                        src="/copy.json"
+                        trigger="hover"
+                        style={{ width: "27px", height: "27px" }}
+                      /></button></span></td>
+                      <td className='border-2 flex items-center justify-between p-2 w-2/7 break-all' ><span>{item.Username}</span><span><button onClick={()=>copy(item.Username)} className='cursor-pointer'><lord-icon
+                        src="/copy.json"
+                        trigger="hover"
+                        style={{ width: "27px", height: "27px" }}
+                      /></button></span></td>
+                      <td className='border-2 items-center flex justify-between p-2 w-2/7 break-all' ><span>{"*".repeat(item.Passward.length)}</span><span><button onClick={()=>copy(item.Passward)} className='cursor-pointer'><lord-icon
+                        src="/copy.json"
+                        trigger="hover"
+                        style={{ width: "27px", height: "27px" }}
+                      /></button></span></td>
+                      <td className='border-2 w-1/7 flex justify-center items-center '>
+                        <span className='flex justify-center items-center gap-0.5 h-12 w-fit '>
                           <button
                             className='cursor-pointer'
                             onClick={() => edit(index)}
@@ -253,7 +266,7 @@ const App = () => {
                             <lord-icon
                               src="/edit.json"
                               trigger="hover"
-                              style={{ width: "27px", height: "27px" }}
+                              style={{ width: "25px", height: "25px" }}
                             />
                           </button>
 
@@ -264,7 +277,7 @@ const App = () => {
                             <lord-icon
                               src="/delete.json"
                               trigger="hover"
-                              style={{ width: "27px", height: "27px" }}
+                              style={{ width: "25px", height: "25px" }}
                             />
                           </button>
 
