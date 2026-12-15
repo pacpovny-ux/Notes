@@ -1,0 +1,4 @@
+usepath tell which path you have
+useparams tell slugname
+userouter used to redirect to page
+search params
